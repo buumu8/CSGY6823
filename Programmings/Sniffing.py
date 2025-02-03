@@ -57,15 +57,15 @@ def process_packet(pkt):  # pkt = ethernet object
         ip = pkt[IP]
         print("IP: {} --> {}".format(ip.src, ip.dst))
 
-    if pkt.haslayer(tcp):  # get TCP object
+    if pkt.haslayer(TCP):  # get TCP object
         tcp = pkt[TCP]
         print("     TCP port: {} --> {}".format(tcp.sport, tcp.dport))
 
-    elif pkt.haslayer(udp):  # get UDP object
+    elif pkt.haslayer(UDP):  # get UDP object
         udp = pkt[UDP]
         print("     UDP port: {} --> {}".format(udp.sport, udp.dport))
 
-    elif pkt.haslayer(icmp):  # get ICMP object
+    elif pkt.haslayer(ICMP):  # get ICMP object
         icmp = pkt[ICMP]
         print("     ICMP type: {} --> {}".format(icmp.type))
 
