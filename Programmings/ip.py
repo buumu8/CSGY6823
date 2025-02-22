@@ -33,5 +33,5 @@ send(pkt, verbose=0)
 
 
 ### Attack1: Create a Super Large Packet (larger thant 65,536 => The Ping of Death Attack)
-### Attack2: 
-### Attack3:
+### Attack2: Can you create some abnormal conditions using offset and payload size => Teardrop attacks
+### Attack3: Can you use a small amount of bandwidth to tie up a target machine's significant amount of resources?
