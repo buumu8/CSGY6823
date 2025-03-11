@@ -89,8 +89,18 @@ A host have over 65000 TCP ports and 65000 UDP ports
   - Open: No response or Response
   - Closed: Unreachable
   - Filtered: No response (packet dropped)
+
     - Firewall is blocking port
-    - Improperly formatted request
+    - Improperly formatted request (such as sent dns packet to snmp port)
+
+    ICMP destination unreachable are limit
+
+    - Windows: 2 times/sec
+    - Linux: 1 time/sec
+    - If you send two UDP packets to two closed ports at the same time, only the first one will response. The second response is dropped
+
+    That's why UDP port is limit to 1 port per second (about 18h to scan all 65000 ports)
+    You pick a high UDP port because, it has rarely been scanned
 
 - TCP SYN Scan: Only send SYN (Nmap has elevated privilage, can write directly to the network)
 - TCP Connect Scan: Full open and close connection (No admin right, must use OS API(sockets) to open/close ports)
@@ -104,6 +114,8 @@ A host have over 65000 TCP ports and 65000 UDP ports
 - TCP Xmas Scan:
   - FIN+URG+PSH at the same time
 - TCP ACK Scan: only ACK flag can get through Firewall
+
+  - Stateless Firewall inspector
   - only works on stateless firewalls
   - to find out what outgoing ports are open?
   - when server receives unsolicited ACK packet, it usually replies back with RST packet
@@ -111,7 +123,69 @@ A host have over 65000 TCP ports and 65000 UDP ports
   - RST => Open | Closed
   - Unreachable => Filtered
 
-## Lesson 3
+- FTP Bounce Scan
+  Scan by using another FTP server
+
+- IDLE Scan
+  Use instant bystander to scan other
+
+### Firewalk
+
+implement traceroute using any application protocaol to bypass firewall
+
+### ZAP, Burp Proxie
+
+to intercept web traffic and manipulate website
+
+## Lesson 3 Exploitation
+
+### Ingress Filtering
+
+- to stop IP spoofing
+- Filter when something enters a network
+
+### Egress Filtering
+
+- Filter when something leaves a network
+- Almost nobody does this
+- Upstream ISP use BGP to communicate which subnet they have
+- Filter ingree all the subnet that BGP said belongs to them
+- Only in backbone (tier1) ISP
+
+### DoS
+
+pretty much based on UDP
+
+- Land: send spoofed packet with same source and destination address/port
+- Ping of Death: oversized packet
+- Jolt2: sends a stream of fragments but none of them are 0 (have offset of 0 => first packet)
+- Teardrop/Newtear, Bonk, Syndrop
+- Synflood
+  - methods to mitigate
+    - connection cache
+    - SYN cookies
+- DNS Amplification/Reflection attack
+  - DNS Server can be used as a bot
+  - Use txt Record (normally 60-80 bytes)
+  - a large number of responses with size up to 512 bytes sent to a victim
+  - response size is a lot bigger than that of request
+- NTP Reflection attack
+  - request size 48 bytes
+  - response size upto 48,000 bytes
+
+### DNS
+
+Local Primary <> Root / TLD / Network Primary
+
+#### DNS Cache poisoning
+
+- Step 5 has larger impact than step 7
+- Only accepts the first response
+- The attacker must response back much faster than the real DNS server
+- It must spoof the real DNS Server's IP Address
+- It must use the same Transaction ID & port number from the DNS packet
+- If the attacker in the same network, the process is really easy.
+- It the attacker not in the same network, the process is really challenging. (Kaminsky)
 
 ### Metasploit
 
@@ -141,6 +215,22 @@ A host have over 65000 TCP ports and 65000 UDP ports
   - `show payloads`
   - `SET payload windows/meterpreter`
 
-## Lesson 4
+## Lesson 4 Installation, Command+Control, Actions on objectives
 
-## Lesson 5
+- Trojan: NetBus
+- Rootkits: a piece of software that tries to evade forencics
+  - user mode
+  - kernel mode: more control
+- Steganography
+  - Try to sneak deta out of the network
+- Covert Channel
+  - TLS: covert http inside https
+  - Include tunneling protocol i.e. SSH, GRE (is blocked everywhere), IPSEC (VPN)
+  - Cover_tcp: send hidden data inside TCP/IP
+    - IP ID method - a random 16 bit number in the IP header, used for reassembling fragmented packets.
+    - Sequence Number Method (32 bits)
+    - ACK Number Method: sender send packet to innocent bystander, it then forward packet to the recipient.
+  - Loki2: used to covert data in ICMP (has less space than TCP)
+  - we can hide data in TCP flags, checksum, Source Port etc.
+
+## Lesson 5 Cryptography
