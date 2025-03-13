@@ -234,3 +234,87 @@ Local Primary <> Root / TLD / Network Primary
   - we can hide data in TCP flags, checksum, Source Port etc.
 
 ## Lesson 5 Cryptography
+
+- is the process of converting plaintext into ciphertext.
+- an algorithm (open) and a key (secret)
+- cryptanalysis is a study of the process to break encryption algorithms
+
+### Language of Cryptography
+
+- m = plaintext
+- K_A(m) is cipherteext encrypted with key K_A
+- m = K_B(K_A(m))
+
+### Ceasar's Cipher
+
+-Cyberchef (ROT13)
+
+Left Shift 3 (-3)
+
+- A -> X
+- B -> Y
+- C -> Z
+
+### Poly-alphabetic Encryption: Vigenère
+
+- key changes everytime you encrypted it
+
+### Vernam - Perfect Substitution Cipher
+
+- never use it again
+
+### Types of Cryptography
+
+- Public Key Cryptography (2 keys)
+- Symmetric key cryptography (same key)
+  - challenge: how to exchange the key
+  - Stream Ciphers
+  - Block Ciphers e.g. AES (128 bits)
+  - DES -> AES
+- Hash functions (one time function)
+  - result is 128 bits
+
+### Confusion and Diffuction
+
+- How hard it takes to decrypt the key
+- confusion: Changes in the key should affect many parts in the ciphertext
+- diffusion: changes one bit of the key, the whole ciphertext changes
+
+### Block Ciphers
+
+- Substitution table is not secret. It is kind of like a one way function
+- you can have repetitive blocks
+- to prevent: Cipher Block Chaining (CBC)
+- so that even if input is the same the output is different
+- Initialization Vector (IV)
+
+### CBC
+
+- CT1 = Encrypt(IV ^ PT) ; ^ is XOR
+- CT2 = Encrypt(PT2 ^ CT1)
+- CT3 = Encrypt(PT3 ^ CT2)
+
+### Modular Arithmetic
+
+- (a+b)%n = [(a%n) + (b%n)]%n
+- (a-b)%n = [(a%n) - (b%n)]%n
+- (a*b)%n = [(a%n) * (b%n)]%n
+- (a*b*c)%n = [(a%n) * (b%n) * (c%n)]%n
+
+### RSA
+
+- two very large prime numbers p,q (1024 bits each)
+- n = p\*q
+- phi = (p-1)(q-1)
+- 1 < e < phi and e and phi is relaytively prime
+- d such that ed - 1 is divisible by phi (in other words: ed mod phi = 1)
+- slow
+
+### Session Keys (Diffie-Hellman)
+
+- allows two entities to agree on shared key.
+- But does not provide encryption
+- n is a large prime
+- g is a number less than n
+- n and g are made public
+-
