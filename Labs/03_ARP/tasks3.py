@@ -54,5 +54,5 @@ def spoof_pkt(pkt):
         send(newpkt)
 
 
-f = "tcp"
+f = f"tcp and (ether src {MAC_A} or ether src {MAC_B})"
 pkt = sniff(iface="eth0", filter=f, prn=spoof_pkt)
