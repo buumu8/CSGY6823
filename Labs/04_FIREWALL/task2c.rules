@@ -1,0 +1,29 @@
+# to protect inernal TCP servers (192.168.60.0/24)
+# All internal hosts run a telnet server (port 23) 
+# Outside host can only access telnet server on 192.168.60.5
+# Outside hosts cannot access other internal servers
+# Internal hosts can access all the internal servers
+# Internal hosts cannot access external servers
+# connection tracking mechanism is not allowed.
+# outside refers to the internet
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+
+# All internal hosts run a telent server (port 23)
+# outside can only access telnet server on 192.168.60.5
+
+iptables -A FORWARD -i eth0 -o eth1 -d 192.168.60.5 -p tcp --dport 23 -j ACCEPT
+iptables -A FORWARD -i eth1 -o eth0 -s 192.168.60.5 -p tcp --sport 23 -j ACCEPT
+
+# outsider hosts cannot ping internal hosts
+#iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-request -j DROP
+
+# internal hosts can access all the internal servers
+iptables -A FORWARD -i eth1 -o eth1 -p tcp --dport 23 -j ACCEPT
+
+iptables -L -v
+

@@ -1,0 +1,25 @@
+# to protect internal network (192.168.60.0/24)
+# For router, interface eth0 (external) , eth1 (internal)
+# outsider hosts cannot ping internal hosts
+# outsider hosts can ping the router
+# internal hosts can ping outside hosts
+# all other packets between the internal and external networks should be blocked
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+
+# outsider hosts cannot ping internal hosts
+iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-request -j DROP
+
+# outsider hosts can ping the router
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A OUTPUT -p icmp --icmp-type echo-reply -j ACCEPT
+
+# internal hosts can ping outside hosts
+iptables -A FORWARD -i eth1 -o eth0 -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-reply -j ACCEPT
+
+iptables -L -v
