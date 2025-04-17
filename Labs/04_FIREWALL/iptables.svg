@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg viewBox="0 0 1692 600" xmlns="http://www.w3.org/2000/svg" xmlns:inkspace="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs id="defs_block">
+    <filter height="1.504" id="filter_blur" inkspace:collect="always" width="1.1575" x="-0.07875" y="-0.252">
+      <feGaussianBlur id="feGaussianBlur3780" inkspace:collect="always" stdDeviation="4.2" />
+    </filter>
+  </defs>
+  <title>blockdiag</title>
+  <desc>blockdiag {
+  orientation=portrait
+  group {
+    orientation=portrait
+    shape=line; style=none
+    group {
+      orientation=portrait
+      shape=line; style=none
+      Node0 [class=rule, label='icmp ctstate RELATED,ESTABLISHED']
+      INPUT -&gt; Node0
+      INPUT [class=chain_head, shape=box]
+      Node0 -- INPUT_END -&gt; INPUT_DROP
+      INPUT_END	[shape=none]
+    }
+    Node0 -- f0 -&gt; INPUT_ACCEPT [class=accept_line]
+    INPUT_DROP [class=drop]
+    INPUT_ACCEPT [class=accept]
+  }
+  group {
+    orientation=portrait
+    shape=line; style=none
+    group {
+      orientation=portrait
+      shape=line; style=none
+      Node1 [class=rule, label='in:eth1 out:eth0 src:192.168.60.0/24 dst:10.9.0.0/24 ctstate NEW,RELATED,ESTABLISHED']
+      FORWARD -&gt; Node1
+      Node2 [class=rule, label='in:eth0 out:eth1 src:10.9.0.0/24 dst:192.168.60.0/24 ctstate RELATED,ESTABLISHED']
+      Node1 -&gt; Node2
+      Node3 [class=rule, label='tcp src:10.9.0.5 dst:192.168.60.5 tcp dpt:telnet ctstate NEW,RELATED,ESTABLISHED']
+      Node2 -&gt; Node3
+      Node4 [class=rule, label='tcp src:192.168.60.5 dst:10.9.0.5 tcp spt:telnet ctstate RELATED,ESTABLISHED']
+      Node3 -&gt; Node4
+      FORWARD [class=chain_head, shape=box]
+      Node4 -- FORWARD_END -&gt; FORWARD_DROP
+      FORWARD_END	[shape=none]
+    }
+    Node2 -- f1 -&gt; FORWARD_ACCEPT [class=accept_line]
+    Node4 -- f2 -&gt; FORWARD_ACCEPT [class=accept_line]
+    Node1 -- f3 -&gt; FORWARD_ACCEPT [class=accept_line]
+    Node3 -- f4 -&gt; FORWARD_ACCEPT [class=accept_line]
+    FORWARD_ACCEPT [class=accept]
+    FORWARD_DROP [class=drop]
+  }
+  group {
+    orientation=portrait
+    shape=line; style=none
+    group {
+      orientation=portrait
+      shape=line; style=none
+      Node5 [class=rule, label='icmp ctstate NEW,RELATED,ESTABLISHED']
+      OUTPUT -&gt; Node5
+      OUTPUT [class=chain_head, shape=box]
+      Node5 -- OUTPUT_END -&gt; OUTPUT_DROP
+      OUTPUT_END	[shape=none]
+    }
+    Node5 -- f5 -&gt; OUTPUT_ACCEPT [class=accept_line]
+    OUTPUT_ACCEPT [class=accept]
+    OUTPUT_DROP [class=drop]
+  }
+  class chain_head [shape=ellipse]
+  class rule [shape=diamond, width=200]
+  class target [width=150]
+  class reject [color = "red", label="REJECT"]
+  class reject_line [color = "red"]
+  class drop [color = "red", label="DROP"]
+  class return [color = "#1ab3ff", label="RETURN"]
+  class return_line [color = "blue"]
+  class accept [color = "lightgreen", label="ACCEPT"]
+  class accept_line [color = "green"]
+  class fake [shape=none, width=1]
+  f0 [class=fake]
+  f1 [class=fake]
+  f2 [class=fake]
+  f3 [class=fake]
+  f4 [class=fake]
+  f5 [class=fake]
+  f6 [class=fake]
+  class ACCEPT [shape=box]
+  class ACCEPT [shape=box]
+  class ACCEPT [shape=box]
+  class ACCEPT [shape=box]
+  class ACCEPT [shape=box]
+  class ACCEPT [shape=box]
+}
+</desc>
+  <polygon fill="rgb(0,0,0)" points="167,118 275,146 167,174 59,146 167,118" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="103" y="46" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="103" y="286" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="396" y="126" />
+  <polygon fill="rgb(0,0,0)" points="688,118 796,146 688,174 580,146 688,118" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="624" y="46" />
+  <polygon fill="rgb(0,0,0)" points="688,198 796,226 688,254 580,226 688,198" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" />
+  <polygon fill="rgb(0,0,0)" points="688,278 796,306 688,334 580,306 688,278" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" />
+  <polygon fill="rgb(0,0,0)" points="688,358 796,386 688,414 580,386 688,358" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="624" y="526" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="917" y="206" />
+  <polygon fill="rgb(0,0,0)" points="1209,118 1317,146 1209,174 1101,146 1209,118" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="1145" y="46" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="1145" y="286" />
+  <rect fill="rgb(0,0,0)" height="40" stroke="rgb(0,0,0)" style="filter:url(#filter_blur);opacity:0.7;fill-opacity:1" width="128" x="1438" y="126" />
+  <polygon fill="rgb(255,255,255)" points="164,112 272,140 164,168 56,140 164,112" stroke="rgb(0,0,0)" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="164.0" y="139">icmp ctstate RELAT</text>
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="84" x="164.0" y="152">ED,ESTABLISHED</text>
+  <rect fill="rgb(255,255,255)" height="40" stroke="rgb(0,0,0)" width="128" x="100" y="40" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="30" x="164.0" y="66">INPUT</text>
+  <rect fill="rgb(255,0,0)" height="40" stroke="rgb(0,0,0)" width="128" x="100" y="280" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="24" x="164.0" y="306">DROP</text>
+  <rect fill="rgb(144,238,144)" height="40" stroke="rgb(0,0,0)" width="128" x="393" y="120" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="36" x="457.0" y="146">ACCEPT</text>
+  <polygon fill="rgb(255,255,255)" points="685,112 793,140 685,168 577,140 685,112" stroke="rgb(0,0,0)" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="139">in:eth1 out:eth0 s</text>
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="152">rc:192.168.60. ...</text>
+  <rect fill="rgb(255,255,255)" height="40" stroke="rgb(0,0,0)" width="128" x="621" y="40" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="42" x="685.0" y="66">FORWARD</text>
+  <polygon fill="rgb(255,255,255)" points="685,192 793,220 685,248 577,220 685,192" stroke="rgb(0,0,0)" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="219">in:eth0 out:eth1 s</text>
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="232">rc:10.9.0.0/24 ...</text>
+  <polygon fill="rgb(255,255,255)" points="685,272 793,300 685,328 577,300 685,272" stroke="rgb(0,0,0)" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="299">tcp src:10.9.0.5 d</text>
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="312">st:192.168.60. ...</text>
+  <polygon fill="rgb(255,255,255)" points="685,352 793,380 685,408 577,380 685,352" stroke="rgb(0,0,0)" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="379">tcp src:192.168.60</text>
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="685.0" y="392">.5 dst:10.9.0. ...</text>
+  <rect fill="rgb(255,0,0)" height="40" stroke="rgb(0,0,0)" width="128" x="621" y="520" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="24" x="685.0" y="546">DROP</text>
+  <rect fill="rgb(144,238,144)" height="40" stroke="rgb(0,0,0)" width="128" x="914" y="200" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="36" x="978.0" y="226">ACCEPT</text>
+  <polygon fill="rgb(255,255,255)" points="1206,112 1314,140 1206,168 1098,140 1206,112" stroke="rgb(0,0,0)" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="1206.0" y="139">icmp ctstate NEW,R</text>
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="108" x="1206.0" y="152">ELATED,ESTABLISHED</text>
+  <rect fill="rgb(255,255,255)" height="40" stroke="rgb(0,0,0)" width="128" x="1142" y="40" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="36" x="1206.0" y="66">OUTPUT</text>
+  <rect fill="rgb(255,0,0)" height="40" stroke="rgb(0,0,0)" width="128" x="1142" y="280" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="24" x="1206.0" y="306">DROP</text>
+  <rect fill="rgb(144,238,144)" height="40" stroke="rgb(0,0,0)" width="128" x="1435" y="120" />
+  <text fill="rgb(0,0,0)" font-family="sans-serif" font-size="11" font-style="normal" font-weight="normal" text-anchor="middle" textLength="36" x="1499.0" y="146">ACCEPT</text>
+  <path d="M 328 140 L 385 140" fill="none" stroke="rgb(0,128,0)" />
+  <polygon fill="rgb(0,128,0)" points="392,140 385,136 385,144 392,140" stroke="rgb(0,128,0)" />
+  <path d="M 164 168 L 164 220" fill="none" stroke="rgb(0,0,0)" />
+  <path d="M 272 140 L 328 140" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 164 80 L 164 104" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="164,111 160,104 168,104 164,111" stroke="rgb(0,0,0)" />
+  <path d="M 164 220 L 164 272" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="164,279 160,272 168,272 164,279" stroke="rgb(0,0,0)" />
+  <path d="M 164 168 L 164 220" fill="none" stroke="rgb(0,0,0)" />
+  <path d="M 272 140 L 328 140" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 164 80 L 164 104" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="164,111 160,104 168,104 164,111" stroke="rgb(0,0,0)" />
+  <path d="M 164 220 L 164 272" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="164,279 160,272 168,272 164,279" stroke="rgb(0,0,0)" />
+  <path d="M 849 220 L 906 220" fill="none" stroke="rgb(0,128,0)" />
+  <polygon fill="rgb(0,128,0)" points="913,220 906,216 906,224 913,220" stroke="rgb(0,128,0)" />
+  <path d="M 849 380 L 898 380" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 898 380 L 898 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 898 220 L 906 220" fill="none" stroke="rgb(0,128,0)" />
+  <polygon fill="rgb(0,128,0)" points="913,220 906,216 906,224 913,220" stroke="rgb(0,128,0)" />
+  <path d="M 849 460 L 898 460" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 898 460 L 898 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 898 220 L 906 220" fill="none" stroke="rgb(0,128,0)" />
+  <polygon fill="rgb(0,128,0)" points="913,220 906,216 906,224 913,220" stroke="rgb(0,128,0)" />
+  <path d="M 849 540 L 898 540" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 898 540 L 898 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 898 220 L 906 220" fill="none" stroke="rgb(0,128,0)" />
+  <polygon fill="rgb(0,128,0)" points="913,220 906,216 906,224 913,220" stroke="rgb(0,128,0)" />
+  <path d="M 685 168 L 685 184" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,191 681,184 689,184 685,191" stroke="rgb(0,0,0)" />
+  <path d="M 685 168 L 685 180" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 180 L 817 180" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 180 L 817 420" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 420 L 849 420" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 849 420 L 849 460" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 80 L 685 104" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,111 681,104 689,104 685,111" stroke="rgb(0,0,0)" />
+  <path d="M 685 248 L 685 264" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,271 681,264 689,264 685,271" stroke="rgb(0,0,0)" />
+  <path d="M 793 220 L 813.0 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 813.0 220.0 A4.0,4.0 0 0 1 821.0 220.0" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 821.0 220 L 849 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 328 L 685 344" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,351 681,344 689,344 685,351" stroke="rgb(0,0,0)" />
+  <path d="M 685 328 L 685 340" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 340 L 817 340" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 340 L 817 500" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 500 L 849 500" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 849 500 L 849 540" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 408 L 685 460" fill="none" stroke="rgb(0,0,0)" />
+  <path d="M 793 380 L 813.0 380" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 813.0 380.0 A4.0,4.0 0 0 1 821.0 380.0" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 821.0 380 L 849 380" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 460 L 685 512" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,519 681,512 689,512 685,519" stroke="rgb(0,0,0)" />
+  <path d="M 685 168 L 685 184" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,191 681,184 689,184 685,191" stroke="rgb(0,0,0)" />
+  <path d="M 685 168 L 685 180" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 180 L 817 180" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 180 L 817 420" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 420 L 849 420" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 849 420 L 849 460" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 80 L 685 104" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,111 681,104 689,104 685,111" stroke="rgb(0,0,0)" />
+  <path d="M 685 248 L 685 264" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,271 681,264 689,264 685,271" stroke="rgb(0,0,0)" />
+  <path d="M 793 220 L 813.0 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 813.0 220.0 A4.0,4.0 0 0 1 821.0 220.0" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 821.0 220 L 849 220" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 328 L 685 344" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,351 681,344 689,344 685,351" stroke="rgb(0,0,0)" />
+  <path d="M 685 328 L 685 340" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 340 L 817 340" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 340 L 817 500" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 817 500 L 849 500" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 849 500 L 849 540" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 408 L 685 460" fill="none" stroke="rgb(0,0,0)" />
+  <path d="M 793 380 L 813.0 380" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 813.0 380.0 A4.0,4.0 0 0 1 821.0 380.0" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 821.0 380 L 849 380" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 685 460 L 685 512" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="685,519 681,512 689,512 685,519" stroke="rgb(0,0,0)" />
+  <path d="M 1370 140 L 1427 140" fill="none" stroke="rgb(0,128,0)" />
+  <polygon fill="rgb(0,128,0)" points="1434,140 1427,136 1427,144 1434,140" stroke="rgb(0,128,0)" />
+  <path d="M 1206 168 L 1206 220" fill="none" stroke="rgb(0,0,0)" />
+  <path d="M 1314 140 L 1370 140" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 1206 80 L 1206 104" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="1206,111 1202,104 1210,104 1206,111" stroke="rgb(0,0,0)" />
+  <path d="M 1206 220 L 1206 272" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="1206,279 1202,272 1210,272 1206,279" stroke="rgb(0,0,0)" />
+  <path d="M 1206 168 L 1206 220" fill="none" stroke="rgb(0,0,0)" />
+  <path d="M 1314 140 L 1370 140" fill="none" stroke="rgb(0,128,0)" />
+  <path d="M 1206 80 L 1206 104" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="1206,111 1202,104 1210,104 1206,111" stroke="rgb(0,0,0)" />
+  <path d="M 1206 220 L 1206 272" fill="none" stroke="rgb(0,0,0)" />
+  <polygon fill="rgb(0,0,0)" points="1206,279 1202,272 1210,272 1206,279" stroke="rgb(0,0,0)" />
+  <rect fill="none" height="300" stroke="rgb(243,152,0)" stroke-dasharray="0 196605" stroke-width="3" width="473" x="56" y="30" />
+  <rect fill="none" height="300" stroke="rgb(243,152,0)" stroke-dasharray="0 196605" stroke-width="3" width="216" x="56" y="30" />
+  <rect fill="none" height="540" stroke="rgb(243,152,0)" stroke-dasharray="0 196605" stroke-width="3" width="473" x="577" y="30" />
+  <rect fill="none" height="540" stroke="rgb(243,152,0)" stroke-dasharray="0 196605" stroke-width="3" width="216" x="577" y="30" />
+  <rect fill="none" height="300" stroke="rgb(243,152,0)" stroke-dasharray="0 196605" stroke-width="3" width="473" x="1098" y="30" />
+  <rect fill="none" height="300" stroke="rgb(243,152,0)" stroke-dasharray="0 196605" stroke-width="3" width="216" x="1098" y="30" />
+</svg>

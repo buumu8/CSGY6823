@@ -1,0 +1,13 @@
+# Limiting Network Traffic
+# Limit how many packets from 10.9.0.5 are allowed to get into the internal network
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD ACCEPT
+
+iptables -A FORWARD -s 10.9.0.5 -m limit --limit 10/minute --limit-burst 5 -j ACCEPT
+iptables -A FORWARD -s 10.9.0.5 -j DROP
+
+iptables -L -v

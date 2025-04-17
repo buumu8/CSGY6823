@@ -83,7 +83,7 @@
 
 `sudo iptables -A OUTPUT -p tcp -j ACCEPT`
 
-## List/Delete Rules with Numbers
+## Nat
 
 `sudo iptables -t nat -L`
 

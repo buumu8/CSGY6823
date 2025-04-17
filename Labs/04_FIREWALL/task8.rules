@@ -1,0 +1,4 @@
+sudo iptables -A OUTPUT -d 8.8.8.8 -p ICMP -j LOG --log-prefix "ICMP to Google!"
+
+sudo iptables -L OUTPUT --line-numbers
+sudo iptables -D OUTPUT 1
