@@ -3,6 +3,9 @@
 from scapy.all import *
 
 # TASK 1C
+MY_MAC = get_if_hwaddr(conf.iface)
+FAKE_IP = "10.9.0.6"
+
 eth = Ether()
 eth.dst = "ff:ff:ff:ff:ff:ff"
 eth.src = MY_MAC
