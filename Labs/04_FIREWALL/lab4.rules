@@ -1,0 +1,244 @@
+# TASK2A
+# Prevent all outside machine from accessing the router machine, except ping.
+
+iptables -F
+
+iptables -P INPUT DROP  #Set default rule for INPUT
+iptables -P OUTPUT DROP  #Set default rule for OUTPUT
+iptables -P FORWARD DROP #Set default rule for FORWARD
+
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A OUTPUT -p icmp --icmp-type echo-reply -j ACCEPT
+
+iptables -L -v
+
+#####
+
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     icmp --  any    any     anywhere             anywhere             icmp echo-request
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     icmp --  any    any     anywhere             anywhere             icmp echo-reply
+
+#####
+
+# TASK2B
+
+# to protect internal network (192.168.60.0/24)
+# For router, interface eth0 (external) , eth1 (internal)
+# outsider hosts cannot ping internal hosts
+# outsider hosts can ping the router
+# internal hosts can ping outside hosts
+# all other packets between the internal and external networks should be blocked
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+
+# outsider hosts can ping the router
+iptables -A INPUT -i eth0 -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A OUTPUT -o eth0 -p icmp --icmp-type echo-reply -j ACCEPT
+
+# internal hosts can ping outside hosts
+iptables -A FORWARD -i eth1 -o eth0 -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -p icmp --icmp-type echo-reply -j ACCEPT
+
+iptables -L -v
+
+######
+Chain INPUT (policy DROP 13 packets, 1092 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    3   252 ACCEPT     icmp --  eth0   any     anywhere             anywhere             icmp echo-request
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    3   252 ACCEPT     icmp --  eth1   eth0    anywhere             anywhere             icmp echo-request
+    3   252 ACCEPT     icmp --  eth0   eth1    anywhere             anywhere             icmp echo-reply
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    3   252 ACCEPT     icmp --  any    eth0    anywhere             anywhere             icmp echo-reply
+
+######
+
+# TASK2C
+
+# to protect inernal TCP servers (192.168.60.0/24)
+# All internal hosts run a telnet server (port 23) 
+# Outside host can only access telnet server on 192.168.60.5
+# Outside hosts cannot access other internal servers
+# Internal hosts can access all the internal servers
+# Internal hosts cannot access external servers
+# connection tracking mechanism is not allowed.
+# outside refers to the internet
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+
+# All internal hosts run a telent server (port 23)
+# outside can only access telnet server on 192.168.60.5
+
+iptables -A FORWARD -i eth0 -o eth1 -d 192.168.60.5 -p tcp --dport 23 -j ACCEPT
+iptables -A FORWARD -o eth0 -i eth1 -s 192.168.60.5 -p tcp --sport 23 -j ACCEPT
+
+iptables -L -v
+
+#####
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     tcp  --  eth0   eth1    anywhere             192.168.60.5         tcp dpt:telnet
+    0     0 ACCEPT     tcp  --  eth1   eth0    192.168.60.5         anywhere             tcp spt:telnet
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+#####
+
+# TASK3B
+
+ Stateful Firewalls
+# Same as Task2C, but this time will add a rule allowing internal hosts to visit any external servers
+# to protect inernal TCP servers (192.168.60.0/24)
+# All internal hosts run a telnet server (port 23) 
+# Outside host can only access telnet server on 192.168.60.5
+# Outside hosts cannot access other internal servers
+# Internal hosts can access all the internal servers
+# Internal hosts cannot access external servers
+# connection tracking mechanism is not allowed.
+# outside refers to the internet
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+
+# All internal hosts run a telent server (port 23)
+# outside can only access telnet server on 192.168.60.5
+
+iptables -A FORWARD -i eth0 -o eth1 -d 192.168.60.5 -p tcp --dport 23 -m conntrack --ctstate NEW,ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i eth1 -o eth0 -s 192.168.60.5 -p tcp --sport 23 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Internal hosts are allow to visits any external hosts
+iptables -A FORWARD -i eth1 -o eth0 -d 10.9.0.0/24 -m conntrack --ctstate NEW,ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i eth0 -o eth1 -s 10.9.0.0/24 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+iptables -L -v
+
+#####
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     tcp  --  eth0   eth1    anywhere             192.168.60.5         tcp dpt:telnet ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     tcp  --  eth1   eth0    192.168.60.5         anywhere             tcp spt:telnet ctstate RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  eth1   eth0    anywhere             10.9.0.0/24          ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  eth0   eth1    10.9.0.0/24          anywhere             ctstate RELATED,ESTABLISHED
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+#####
+
+# TASK4
+# Limiting Network Traffic
+# Limit how many packets from 10.9.0.5 are allowed to get into the internal network
+
+iptables -F
+
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD ACCEPT
+
+iptables -A FORWARD -s 10.9.0.5 -m limit --limit 10/minute --limit-burst 5 -j ACCEPT
+iptables -A FORWARD -s 10.9.0.5 -j DROP
+
+iptables -L -v
+
+#####
+root@8f41b6f99bb1:/# ping 192.168.60.5
+PING 192.168.60.5 (192.168.60.5) 56(84) bytes of data.
+64 bytes from 192.168.60.5: icmp_seq=1 ttl=63 time=1.75 ms
+64 bytes from 192.168.60.5: icmp_seq=2 ttl=63 time=0.232 ms
+64 bytes from 192.168.60.5: icmp_seq=3 ttl=63 time=0.093 ms
+64 bytes from 192.168.60.5: icmp_seq=4 ttl=63 time=0.092 ms
+64 bytes from 192.168.60.5: icmp_seq=5 ttl=63 time=0.223 ms
+64 bytes from 192.168.60.5: icmp_seq=7 ttl=63 time=0.091 ms
+64 bytes from 192.168.60.5: icmp_seq=13 ttl=63 time=0.079 ms
+64 bytes from 192.168.60.5: icmp_seq=19 ttl=63 time=0.076 ms
+64 bytes from 192.168.60.5: icmp_seq=25 ttl=63 time=0.084 ms
+64 bytes from 192.168.60.5: icmp_seq=31 ttl=63 time=0.080 ms
+64 bytes from 192.168.60.5: icmp_seq=37 ttl=63 time=0.083 ms
+
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     all  --  any    any     10.9.0.5             anywhere             limit: avg 10/min burst 5
+    0     0 DROP       all  --  any    any     10.9.0.5             anywhere            
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination       
+#####
+
+# TASK7C
+# Any outgoing traffic from the 192.168.60.0/24 network to the 10.9.0.0/24 network 
+# is allowed. That is, the connection must be initiated from the 192.168.60.0/24 network 
+# (and not the other way around)
+# Any host can ping the router on 10.9.0.11 and/or 192.168.60.11
+# Host 10.9.0.5 is allowed to telnet to 192.168.60.5
+
+iptables -F
+
+# default policies
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
+
+
+#1. any outgoing traffic from 192.168.60.0/24 network to the 10.9.0.0/24 network is allowed. (not the other way around)
+iptables -A FORWARD -s 192.168.60.0/24 -d 10.9.0.0/24 -i eth1 -o eth0 -m conntrack --ctstate NEW,ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -d 192.168.60.0/24 -s 10.9.0.0/24 -o eth1 -i eth0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+#2. any host can ping the router on 10.9.0.11 and/or 192.168.60.11
+iptables -A INPUT -p icmp --icmp-type echo-request -j ACCEPT
+iptables -A OUTPUT -p icmp --icmp-type echo-reply -j ACCEPT
+
+# these rules below are for router to ping other hosts as well
+#iptables -A INPUT -p icmp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+#iptables -A OUTPUT -p icmp -m conntrack --ctstate NEW,ESTABLISHED,RELATED -j ACCEPT
+
+
+#3. Host 10.9.0.5 is allowed to telnet to 192.168.60.5
+iptables -A FORWARD -s 10.9.0.5 -d 192.168.60.5 -p tcp --dport 23 -m conntrack --ctstate NEW,ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -d 10.9.0.5 -s 192.168.60.5 -p tcp --sport 23 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+#####
+Chain INPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     icmp --  any    any     anywhere             anywhere             icmp echo-request
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     all  --  eth1   eth0    192.168.60.0/24      10.9.0.0/24          ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  eth0   eth1    10.9.0.0/24          192.168.60.0/24      ctstate RELATED,ESTABLISHED
+    0     0 ACCEPT     tcp  --  any    any     10.9.0.5             192.168.60.5         tcp dpt:telnet ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     tcp  --  any    any     192.168.60.5         10.9.0.5             tcp spt:telnet ctstate RELATED,ESTABLISHED
+
+Chain OUTPUT (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     icmp --  any    any     anywhere             anywhere             icmp echo-reply
+#####
